@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sirisumana National College | සිරිසුමන ජාතික පාසල</title>
+<style>
+:root {
+  --primary: #1b365d;
+  --primary-light: #274c77;
+  --accent: #c59b27;
+  --accent-dark: #a6801c;
+  --bg: #f8f9fa;
+  --white: #ffffff;
+  --text: #22262a;
+  --muted: #5a6570;
+  --border: #e1e5ea;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  background-color: var(--primary);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav-container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.brand-motto {
+  font-size: 0.78rem;
+  color: #e6d39c;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.lang-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--white);
+  padding: 5px 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang-btn:hover {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--white);
+  font-size: 1.2rem;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.hero {
+  background: linear-gradient(rgba(27, 54, 93, 0.88), rgba(27, 54, 93, 0.92)),
+    linear-gradient(135deg, #1b365d 0%, #274c77 100%);
+  color: var(--white);
+  padding: 80px 20px 60px;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.hero-badge {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  color: #f3dfb0;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.hero-motto {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #f3dfb0;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: 1.02rem;
+  color: #e4eaf1;
+  margin-bottom: 28px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 24px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-dark);
+  color: var(--white);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid var(--white);
+}
+
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--primary);
+}
+
+.stats-bar {
+  max-width: 1060px;
+  margin: -34px auto 0;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.stats-grid {
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  overflow: hidden;
+}
+
+.stat-item {
+  padding: 22px 16px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+section {
+  padding: 64px 20px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 42px;
+}
+
+.section-tag {
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.section-header p {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.bg-white {
+  background-color: var(--white);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.card h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.principal-box {
+  background: #f0f4f9;
+  border-left: 5px solid var(--accent);
+  border-radius: 6px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.principal-info h4 {
+  color: var(--primary);
+  font-size: 1.12rem;
+  margin-bottom: 4px;
+}
+
+.principal-info span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.principal-quote h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.principal-quote blockquote {
+  font-style: italic;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.principal-quote p {
+  font-weight: 600;
+  color: var(--primary-light);
+  font-size: 0.92rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.badge {
+  display: inline-block;
+  background: #e8eef5;
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.badge-gold {
+  background: #fbf3db;
+  color: #7d5d0f;
+}
+
+.stream-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.stream-tags span {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  border: 1px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: all 0.2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.activity-card.hidden {
+  display: none;
+}
+
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 28px;
+}
+
+.detail-item {
+  margin-bottom: 16px;
+}
+
+.detail-item strong {
+  display: block;
+  color: var(--primary);
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.detail-item span {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd2da;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.form-group textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.form-status {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 0.92rem;
+  display: none;
+}
+
+.form-status.success {
+  display: block;
+  background: #e6f4ea;
+  color: #1e6f3d;
+  border: 1px solid #b7dfc4;
+}
+
+.form-status.error {
+  display: block;
+  background: #fce8e6;
+  color: #a50e0e;
+  border: 1px solid #f5c2c0;
+}
+
+.map-card {
+  margin-top: 28px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.map-header h3 {
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.map-header p {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.map-frame {
+  width: 100%;
+  height: 360px;
+  border: 0;
+  border-radius: 6px;
+  display: block;
+}
+
+footer {
+  background: var(--primary);
+  color: #e4eaf1;
+  padding: 48px 20px 24px;
+}
+
+.footer-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 28px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+footer h4,
+footer h5 {
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+footer ul {
+  list-style: none;
+}
+
+footer li {
+  margin-bottom: 7px;
+  font-size: 0.9rem;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+.footer-bottom {
+  max-width: 1120px;
+  margin: 22px auto 0;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.student-credit {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f3dfb0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 960px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--primary);
+    flex-direction: column;
+    padding: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .two-col,
+  .principal-box,
+  .contact-grid,
+  .grid-3,
+  .grid-4,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .map-frame {
+    height: 280px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="#home" class="brand">
+      <span class="brand-name" id="brandName">Sirisumana National College</span>
+      <span class="brand-motto" id="brandMotto">Guiding Minds with Wisdom &amp; Virtue</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" id="navHome">Home</a></li>
+      <li><a href="#about" id="navAbout">About</a></li>
+      <li><a href="#academics" id="navAcademics">Academics</a></li>
+      <li><a href="#sports" id="navSports">Sports &amp; Clubs</a></li>
+      <li><a href="#news" id="navNews">News</a></li>
+      <li><a href="#contact" id="navContact">Contact</a></li>
+      <li><button class="lang-btn" id="langBtn">සිංහල</button></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-badge" id="heroBadge">Established 1965 &bull; Excellence in Education</div>
+    <h1 id="heroTitle">Sirisumana National College</h1>
+    <div class="hero-motto" id="heroMotto">&ldquo;Guiding Minds with Wisdom &amp; Virtue&rdquo;</div>
+    <p id="heroDesc">Nurturing disciplined, innovative, and compassionate future leaders of Sri Lanka through holistic academic excellence, cultural heritage, and sporting spirit.</p>
+    <div class="hero-buttons">
+      <a href="#academics" class="btn btn-primary" id="heroBtn1">Explore Academics</a>
+      <a href="#contact" class="btn btn-outline" id="heroBtn2">Admissions &amp; Contact</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number">2,850+</div>
+      <div class="stat-label">Students</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">145+</div>
+      <div class="stat-label">Dedicated Teachers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">60+</div>
+      <div class="stat-label">Years of Heritage</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">97%</div>
+      <div class="stat-label">Exam Success Rate</div>
+    </div>
+  </div>
+</div>
+
+<section id="about" class="bg-white">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Our Heritage &amp; Values</div>
+      <h2 id="aboutTitle">About Sirisumana National College</h2>
+      <p>Founded in 1965, Sirisumana National College has grown into a respected national school in Sri Lanka, empowering students from Grade 1 to Grade 13 to excel in academics, character, and community service.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Our Vision</h3>
+        <p>To be a leading centre of holistic national education that shapes wise, virtuous, and globally competent citizens who enrich Sri Lanka and the world.</p>
+      </div>
+      <div class="card">
+        <h3>Our Mission</h3>
+        <p>To provide a safe, inspiring, and inclusive learning environment that fosters academic brilliance, digital literacy, artistic expression, sportsmanship, and strong moral character.</p>
+      </div>
+    </div>
+
+    <div class="principal-box">
+      <div class="principal-info">
+        <h4>Mrs. N. D. Jayasinghe</h4>
+        <span>Principal (SLEAS - Class I)</span>
+        <span>B.A. (Hons), M.Ed., Dip. in School Management</span>
+      </div>
+      <div class="principal-quote">
+        <h3>Principal&rsquo;s Message</h3>
+        <blockquote>&ldquo;True education is not only about examination grades; it is about cultivating a thoughtful mind and a kind heart. At Sirisumana National College, we guide every student to discover their strengths, embrace discipline, and grow into responsible citizens who serve our nation with integrity.&rdquo;</blockquote>
+        <p>May the Triple Gem Bless You All!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="academics">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Pathways to Excellence</div>
+      <h2 id="academicsTitle">Academic Sections</h2>
+      <p>Structured national curriculum pathways taught in Sinhala and English mediums by qualified, experienced educators.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <span class="badge">Grades 1 &ndash; 5</span>
+        <h3>Primary Section</h3>
+        <p>Activity-based foundational learning focusing on literacy, numeracy, environmental studies, ethics, and Grade 5 Scholarship preparation.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Grades 6 &ndash; 9</span>
+        <h3>Junior Secondary</h3>
+        <p>Broad exploration across Science, Mathematics, Languages, History, ICT, and Aesthetic subjects to build analytical thinking and creativity.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Grades 10 &ndash; 11</span>
+        <h3>G.C.E. O/L Section</h3>
+        <p>Focused preparation for the G.C.E. Ordinary Level examination with core subjects, basket electives, lab practicals, and revision seminars.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Grades 12 &ndash; 13</span>
+        <h3>G.C.E. A/L Streams</h3>
+        <p>University-entrance preparation across all national streams with dedicated subject guidance.</p>
+        <div class="stream-tags">
+          <span>Science</span>
+          <span>Commerce</span>
+          <span>Arts</span>
+          <span>Technology</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sports" class="bg-white">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Beyond the Classroom</div>
+      <h2 id="sportsTitle">Sports &amp; Student Clubs</h2>
+      <p>Developing teamwork, leadership, resilience, and creative expression through vibrant sports teams and student societies.</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="sport">Sports</button>
+      <button class="filter-btn" data-filter="society">Clubs &amp; Societies</button>
+    </div>
+
+    <div class="grid-3">
+      <div class="card activity-card" data-category="sport">
+        <span class="badge badge-gold">Sport</span>
+        <h3>Cricket</h3>
+        <p>Under-13 to 1st XI squads competing in inter-school tournaments with dedicated coaching and practice facilities.</p>
+      </div>
+      <div class="card activity-card" data-category="sport">
+        <span class="badge badge-gold">Sport</span>
+        <h3>Athletics</h3>
+        <p>Track and field programmes producing zonal, provincial, and national-level medalists every year.</p>
+      </div>
+      <div class="card activity-card" data-category="sport">
+        <span class="badge badge-gold">Sport</span>
+        <h3>Volleyball &amp; Chess</h3>
+        <p>Celebrating Sri Lanka&rsquo;s national sport alongside inter-school chess championships that sharpen focus and strategy.</p>
+      </div>
+      <div class="card activity-card" data-category="society">
+        <span class="badge">Society</span>
+        <h3>ICT &amp; Robotics Society</h3>
+        <p>Empowering young innovators through web development, coding workshops, and national technology competitions.</p>
+      </div>
+      <div class="card activity-card" data-category="society">
+        <span class="badge">Society</span>
+        <h3>Science Society</h3>
+        <p>Encouraging scientific curiosity, invention expos, astronomy sessions, and environmental conservation projects.</p>
+      </div>
+      <div class="card activity-card" data-category="society">
+        <span class="badge">Society</span>
+        <h3>Scouting &amp; Cultural Arts</h3>
+        <p>Building community leadership through Scouting while preserving Kandyan dance, Eastern music, and drama.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Campus Highlights</div>
+      <h2 id="newsTitle">News &amp; Announcements</h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="news-meta">
+          <span>February 20, 2026</span>
+          <span class="badge badge-gold">Sports</span>
+        </div>
+        <h3>Annual Inter-House Sports Meet</h3>
+        <p>Our four houses&mdash;Parakrama, Gemunu, Vijaya, and Tissa&mdash;competed with remarkable sportsmanship in track, field, and drill displays.</p>
+      </div>
+      <div class="card">
+        <div class="news-meta">
+          <span>July 18, 2026</span>
+          <span class="badge">Innovation</span>
+        </div>
+        <h3>Annual Science &amp; ICT Exhibition</h3>
+        <p>Over 70 student-built prototypes in smart agriculture, renewable energy, and web applications were showcased to visiting schools.</p>
+      </div>
+      <div class="card">
+        <div class="news-meta">
+          <span>November 10, 2026</span>
+          <span class="badge">Ceremony</span>
+        </div>
+        <h3>Annual Prize Giving Ceremony</h3>
+        <p>Recognizing top achievers in G.C.E. O/L, A/L, Grade 5 Scholarship, and co-curricular leadership in the presence of alumni and guests.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="bg-white">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Get in Touch</div>
+      <h2 id="contactTitle">Contact &amp; Admissions Inquiry</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="card">
+        <h3>School Office Details</h3>
+        <p style="margin-bottom: 18px;">Reach out to our administrative office for admissions, transcripts, or general inquiries.</p>
+        <div class="detail-item">
+          <strong>Address</strong>
+          <span>No. 88, Temple Road, Kurunegala, Sri Lanka</span>
+        </div>
+        <div class="detail-item">
+          <strong>Telephone</strong>
+          <span>+94 37 222 3489</span>
+        </div>
+        <div class="detail-item">
+          <strong>Email</strong>
+          <span>info@sirisumanacollege.lk</span>
+        </div>
+        <div class="detail-item">
+          <strong>Office Hours</strong>
+          <span>Monday &ndash; Friday: 7:30 AM &ndash; 1:30 PM</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Send Us a Message</h3>
+        <p style="margin-bottom: 16px;">We will respond to your inquiry within two working days.</p>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="emailAddress">Email Address</label>
+            <input type="email" id="emailAddress" placeholder="Enter your email address" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Write your inquiry here" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Inquiry</button>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="map-card">
+      <div class="map-header">
+        <div>
+          <h3>Find Us on Google Maps</h3>
+          <p>No. 88, Temple Road, Kurunegala, Sri Lanka</p>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=No.+88,+Temple+Road,+Kurunegala,+Sri+Lanka" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open in Google Maps</a>
+      </div>
+      <iframe class="map-frame" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=No.%2088%2C%20Temple%20Road%2C%20Kurunegala%2C%20Sri%20Lanka&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Sirisumana National College Location Map"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Sirisumana National College</h4>
+      <p style="font-size: 0.9rem;">Dedicated to shaping generations of knowledgeable, ethical, and compassionate Sri Lankan youth since 1965.</p>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#sports">Sports &amp; Clubs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Academics</h5>
+      <ul>
+        <li>Primary Section</li>
+        <li>Junior Secondary</li>
+        <li>G.C.E. O/L Section</li>
+        <li>G.C.E. A/L Streams</li>
+      </ul>
+    </div>
+    <div>
+      <h5>School Office</h5>
+      <ul>
+        <li>No. 88, Temple Road, Kurunegala</li>
+        <li>+94 37 222 3489</li>
+        <li>info@sirisumanacollege.lk</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sirisumana National College. All rights reserved. Ministry of Education &bull; Sri Lanka</p>
+    <div class="student-credit">
+      Designed &amp; Developed by: <strong>W.M.G. Sathsarani</strong> &nbsp;|&nbsp; Index / Reg. No: <strong>Busl/exd/2024/2201</strong>
+    </div>
+  </div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
+
+const filterBtns = document.querySelectorAll(".filter-btn");
+const activityCards = document.querySelectorAll(".activity-card");
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const filter = btn.getAttribute("data-filter");
+    activityCards.forEach((card) => {
+      if (filter === "all" || card.getAttribute("data-category") === filter) {
+        card.classList.remove("hidden");
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+  });
+});
+
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+
+contactForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("emailAddress").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !email || !message) {
+    formStatus.className = "form-status error";
+    formStatus.textContent = "Please fill in your name, a valid email address, and your message.";
+    return;
+  }
+
+  formStatus.className = "form-status success";
+  formStatus.textContent = "Thank you! Your inquiry has been sent. The Sirisumana National College office will contact you shortly.";
+  contactForm.reset();
+});
+
+const langBtn = document.getElementById("langBtn");
+let isSinhala = false;
+
+const translations = {
+  en: {
+    btn: "සිංහල",
+    brandName: "Sirisumana National College",
+    brandMotto: "Guiding Minds with Wisdom & Virtue",
+    heroBadge: "Established 1965 • Excellence in Education",
+    heroTitle: "Sirisumana National College",
+    heroMotto: "“Guiding Minds with Wisdom & Virtue”",
+    heroDesc: "Nurturing disciplined, innovative, and compassionate future leaders of Sri Lanka through holistic academic excellence, cultural heritage, and sporting spirit.",
+    heroBtn1: "Explore Academics",
+    heroBtn2: "Admissions & Contact",
+    aboutTitle: "About Sirisumana National College",
+    academicsTitle: "Academic Sections",
+    sportsTitle: "Sports & Student Clubs",
+    newsTitle: "News & Announcements",
+    contactTitle: "Contact & Admissions Inquiry",
+    navHome: "Home",
+    navAbout: "About",
+    navAcademics: "Academics",
+    navSports: "Sports & Clubs",
+    navNews: "News",
+    navContact: "Contact"
+  },
+  si: {
+    btn: "EN",
+    brandName: "සිරිසුමන ජාතික පාසල",
+    brandMotto: "ප්‍රඥාවෙන් සහ ගුණධර්මයෙන් මනස මෙහෙයවමු",
+    heroBadge: "ආරම්භය 1965 • අධ්‍යාපනික විශිෂ්ටත්වය",
+    heroTitle: "සිරිසුමන ජාතික පාසල",
+    heroMotto: "“ප්‍රඥාවෙන් සහ ගුණධර්මයෙන් මනස මෙහෙයවමු”",
+    heroDesc: "අධ්‍යාපනික විශිෂ්ටත්වය, සංස්කෘතික උරුමය සහ ක්‍රීඩාශීලීත්වය තුළින් ශ්‍රී ලංකාවේ විනයගරුක හා නිර්මාණශීලී අනාගත නායකයින් බිහිකිරීම.",
+    heroBtn1: "අධ්‍යයන අංශ",
+    heroBtn2: "ඇතුළත් කිරීම් සහ සම්බන්ධතා",
+    aboutTitle: "සිරිසුමන ජාතික පාසල පිළිබඳව",
+    academicsTitle: "අධ්‍යයන අංශ",
+    sportsTitle: "ක්‍රීඩා සහ ශිෂ්‍ය සංගම්",
+    newsTitle: "පුවත් සහ නිවේදන",
+    contactTitle: "සම්බන්ධතා සහ ඇතුළත් කිරීම් විමසීම්",
+    navHome: "මුල් පිටුව",
+    navAbout: "පාසල ගැන",
+    navAcademics: "අධ්‍යයන අංශ",
+    navSports: "ක්‍රීඩා හා සංගම්",
+    navNews: "පුවත්",
+    navContact: "සම්බන්ධතා"
+  }
+};
+
+langBtn.addEventListener("click", () => {
+  isSinhala = !isSinhala;
+  const t = isSinhala ? translations.si : translations.en;
+  langBtn.textContent = t.btn;
+  document.getElementById("brandName").textContent = t.brandName;
+  document.getElementById("brandMotto").textContent = t.brandMotto;
+  document.getElementById("heroBadge").textContent = t.heroBadge;
+  document.getElementById("heroTitle").textContent = t.heroTitle;
+  document.getElementById("heroMotto").textContent = t.heroMotto;
+  document.getElementById("heroDesc").textContent = t.heroDesc;
+  document.getElementById("heroBtn1").textContent = t.heroBtn1;
+  document.getElementById("heroBtn2").textContent = t.heroBtn2;
+  document.getElementById("aboutTitle").textContent = t.aboutTitle;
+  document.getElementById("academicsTitle").textContent = t.academicsTitle;
+  document.getElementById("sportsTitle").textContent = t.sportsTitle;
+  document.getElementById("newsTitle").textContent = t.newsTitle;
+  document.getElementById("contactTitle").textContent = t.contactTitle;
+  document.getElementById("navHome").textContent = t.navHome;
+  document.getElementById("navAbout").textContent = t.navAbout;
+  document.getElementById("navAcademics").textContent = t.navAcademics;
+  document.getElementById("navSports").textContent = t.navSports;
+  document.getElementById("navNews").textContent = t.navNews;
+  document.getElementById("navContact").textContent = t.navContact;
+});
+</script>
+</body>
+</html>
